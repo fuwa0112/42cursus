@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+import re
+import sys
+from decimal import Decimal, getcontext
+
+TERM = re.compile(r"\s*([+-]?)\s*([0-9]+(?:\.[0-9]*)?|\.[0-9]+)\s*\*\s*X\s*\^\s*([0-9]+)\s*")
+
+
+def reduce_equation(equation):
+    left, right = equation.split("=")
+    coefficients = {}
+    for side, direction in ((left, 1), (right, -1)):
+        side = side.strip()
+        if side == "0":
+            continue
+        if not side:
+            raise ValueError
+        pos = 0
+        while pos < len(side):
+            term = TERM.match(side, pos)
+            if not term or (pos > 0 and not term[1]):
+                raise ValueError
+            sign, number, exponent = term.groups()
+            power = int(exponent)
+            coefficient = Decimal(sign + number) * direction
+            coefficients[power] = coefficients.get(power, 0) + coefficient
+            pos = term.end()
+    return coefficients
+
+
+def number_text(value, fmt="f"):
+    text = format(value, fmt)
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    if text in ("0", "-0"):
+        return format(value, ".5E") if value else "0"
+    return text
+
+
+def reduced_form(coefficients, degree):
+    if degree is None:
+        return "0 * X^0 = 0"
+    terms = []
+    for power in sorted(coefficients):
+        if power > degree:
+            break
+        value = coefficients[power]
+        term = f"{number_text(abs(value))} * X^{power}"
+        if terms:
+            terms.append(" - " if value < 0 else " + ")
+        elif value < 0:
+            terms.append("-")
+        terms.append(term)
+    return "".join(terms) + " = 0"
+
+
+def square_root(n):
+    # Start above the root, then descend by Newton's method.
+    guess = Decimal(f"1e{n.adjusted() // 2 + 1}")
+    while True:
+        new = (guess + n / guess) / 2
+        if new >= guess:
+            return guess
+        guess = new
+
+
+def solve(equation):
+    # Keep products for the discriminant exact before rounding the roots.
+    getcontext().prec = 4 * len(equation) + 32
+    coefficients = reduce_equation(equation)
+    degree = max((p for p, c in coefficients.items() if c), default=None)
+    print("Reduced form:", reduced_form(coefficients, degree))
+    print("Polynomial degree:", degree if degree is not None else "undefined")
+    if degree is None:
+        print("Any real number is a solution.")
+    elif degree == 0:
+        print("No solution.")
+    elif degree == 1:
+        b, c = coefficients[1], coefficients.get(0, 0)
+        print("The solution is:")
+        print(number_text(-c / b, ".6f"))
+    elif degree == 2:
+        a, b, c = coefficients[2], coefficients.get(1, 0), coefficients.get(0, 0)
+        d = b * b - 4 * a * c
+        if d > 0:
+            root = square_root(d)
+            print("Discriminant is strictly positive, the two solutions are:")
+            print(number_text((-b - root) / (2 * a), ".6f"))
+            print(number_text((-b + root) / (2 * a), ".6f"))
+        elif d == 0:
+            print("Discriminant is zero, the solution is:")
+            print(number_text(-b / (2 * a), ".6f"))
+        else:
+            real = number_text(-b / (2 * a), ".6f")
+            imag = number_text(square_root(-d) / (2 * abs(a)), ".6f")
+            print("Discriminant is strictly negative, the two complex solutions are:")
+            print(f"{real} + {imag}i")
+            print(f"{real} - {imag}i")
+    else:
+        print("The polynomial degree is strictly greater than 2, I can't solve.")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        sys.exit('Usage: ./computor "equation"')
+    try:
+        solve(sys.argv[1] if len(sys.argv) == 2 else input())
+    except (ValueError, EOFError):
+        sys.exit("Expected an equation with terms of the form a * X^p.")
