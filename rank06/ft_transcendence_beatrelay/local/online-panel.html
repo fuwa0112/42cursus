@@ -1,0 +1,9 @@
+<section class="paper settings" id="network" aria-label="オンラインロビー">
+<h2>オンライン対戦</h2>
+<form id="authForm"><label>メール<input id="email" type="email" required autocomplete="email"></label><label>パスワード（10文字以上）<input id="password" type="password" required minlength="10" autocomplete="current-password"></label><label>登録時の呼び名（1〜8文字）<input id="nickname" maxlength="8" autocomplete="nickname"></label>
+<div class="net-actions"><button type="submit">ログイン</button><button type="submit" value="register">新規登録</button></div></form>
+<div id="netHome" hidden><button class="go" id="createRoom">ルームを作る</button><label>ルームコード<input id="roomCode" maxlength="5" autocapitalize="characters" placeholder="5文字"></label><div class="net-actions"><button id="joinRoom">参加する</button><button id="watchRoom">観戦する</button><button id="signOut">ログアウト</button></div></div>
+<div id="netRoom" hidden><p>ルーム <strong id="codeLabel"></strong>　<span id="seatLabel"></span></p><p id="membersLabel"></p><button id="leaveRoom">退出する</button></div>
+<button id="audioUnlock" hidden>♪ 音声を有効にする</button><p id="netStatus" role="status"></p><p id="netError" role="alert"></p>
+<p class="readtip"><a href="/account#privacy">プライバシー</a>　<a href="/account#terms">利用規約</a></p>
+</section>

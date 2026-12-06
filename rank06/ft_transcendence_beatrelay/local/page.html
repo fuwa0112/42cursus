@@ -1,0 +1,27 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3e9"><title>BEAT RELAY 12 ・ リズムセッション</title><link rel="icon" href="data:,"><style>__CSS__</style></head>
+<body><header><div class="nav"><a href="#arena" class="brand" aria-label="ビートリレー"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BEAT<span>RELAY</span></a><div class="tools"><button id="mute" aria-label="音のオン・オフ">♪ 音 ON</button><button id="guide">？ 遊び方</button></div></div></header>
+<main id="arena"><div class="pagetitle"><div><h1>リズムセッション<span>.</span></h1><p>名前を呼んで、最後の拍で返そう。</p></div><div class="tiny-wave" aria-hidden="true"></div></div>
+<div class="layout">
+<div class="instrument"><section class="machine" aria-label="リズムステージ">
+<div class="screen"><div class="screenbar"><b class="status" id="status">STANDBY</b><span id="rally">SCORE SESSION</span></div>
+<div class="speaker" id="speaker" hidden><strong id="micSeat"></strong><b id="micName"></b><span id="micRole"></span></div><div class="stage" id="stage"><canvas id="sky" width="480" height="170" aria-hidden="true"></canvas><div class="beams"></div><canvas id="showLights" width="320" height="130" aria-hidden="true"></canvas>
+<div class="stagetitle"><small id="route">CPUとリズム練習</small><h2 id="cue">READY<span>?</span></h2></div>
+<canvas id="audience" width="384" height="36" aria-hidden="true"></canvas><div class="cast" id="cast"></div><div class="fx" id="fx" aria-hidden="true"></div>
+</div></div>
+<div class="console"><div class="lane-head"><h2>ビートガイド</h2><span id="tempoLabel">♩ 96 BPM</span></div>
+<div class="floor-meter" id="floorMeter" hidden><small>FLOOR</small><span id="venueName"></span><span id="floorBars" aria-hidden="true">▂ ▃ ▅ ▆ █</span><b id="floorText"></b></div><div class="rail" aria-hidden="true"><div id="cursor"></div></div><div class="pads" id="pads"></div>
+<p class="tip" id="hint" aria-live="polite"></p><div id="deck"></div><div id="chorusPads" class="chorus-keys" hidden></div><button id="resumeRound" class="go" hidden></button>
+</div></section>
+<section class="paper keycard"><h2>セッションキーボード</h2><div id="keymap"></div><p id="maptip">各エリアの4キーは左から1〜4P。4拍目は同じキーで1〜4回を指定。★でチェケ。</p></section></div><aside><section class="paper settings" id="setup"><h2><i class="slidericon" aria-hidden="true">≡</i>セッション設定</h2><fieldset><legend>プレイヤー</legend><div class="seg" id="modes"></div><div id="seatTypes"></div></fieldset>
+<fieldset><legend>テンポ <small>BPM</small></legend><div class="seg tempo" id="tempos"></div></fieldset>
+<fieldset class="match-end"><legend>セットの終了条件</legend><select id="endMode" aria-label="終了条件"><option value="rounds">ラリー数</option><option value="misses">全員の合計ミス数</option><option value="gap">首位と2位のスコア差</option><option value="endless">エンドレス</option></select><label id="limitWrap"><input type="number" min="1" max="9999" step="1" required id="limit" value="8" aria-label="終了条件の数値"><span id="limitUnit">ラリー</span></label></fieldset><label class="ramp"><input id="ramp" type="checkbox"> ラリー成功ごとにテンポアップ <small>＋4 BPM</small></label><details id="advanced"><summary>掛け声・上級者設定</summary><label><input type="checkbox" id="chant" checked> よーちぇけらっちょ</label><p>★単独でチェケを指定。リズム8の同時押しは個別に使えます。</p><label><input type="checkbox" id="woo"> うー1 <small>全員で返す</small></label><p>「1」なら全員が3拍目に★で「うー」、4拍目に指名された人の名前キー。</p><label><input type="checkbox" id="eight"> リズム8 <small>1〜8回</small></label><p>4拍目に自分の★と1〜4番目のキーを同時に押して5〜8回を指定。7なら最初の小節で3回、次の小節で4回返します。</p><p class="prize">上級のお題を返し切った指名相手に＋15点</p></details><details id="edit"><summary>アバター・名前・ボイス</summary><p class="readtip">漢字や英字の名前には、かなで読みを入力してください。試聴しながらアクセントを選べます。</p><div id="profiles"></div></details>
+<button class="go" id="start">▶　演奏スタート <b>↗</b></button><p id="audioError" role="alert"></p></section>
+<section class="paper score" id="score"><h2>スコアボード <small id="boardLabel">PTS</small></h2><div id="scores"></div><div id="liveTools" hidden><button id="pause">Ⅱ 一時停止</button><button id="stop">集計する</button></div><div id="endTools" hidden><button id="continue" class="go">同じメンバーで続ける <b>↗</b></button><button id="fresh">設定に戻る</button></div></section>
+
+</aside></div></main>
+<footer><b>BEAT RELAY <em>/</em> 42 Tokyo</b>__ONLINE__<button id="credit">ボイス・クレジット</button></footer>
+<dialog id="modal"><button class="x" id="close" aria-label="閉じる">×</button><div id="info"></div></dialog>
+<script>__ART__
+__AUDIO__
+__GAME__
+</script></body></html>

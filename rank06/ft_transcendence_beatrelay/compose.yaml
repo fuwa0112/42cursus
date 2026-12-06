@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8443}:8443"
+    environment:
+      SITE_HOST: "${SITE_HOST:-localhost}"
+    healthcheck:
+      test: ["CMD", "node", "scripts/health.mjs"]
+      interval: 3s
+      timeout: 6s
+      retries: 15
+      start_period: 8s
+    volumes:
+      - relay-data:/app/data
+volumes:
+  relay-data:
